@@ -1,0 +1,551 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-opacity: var(--primary-opacity);
+  --color-primary-hover-opacity: var(--primary-hover-opacity);
+  --color-footer-gradient-1: var(--footer-gradient-1);
+  --color-footer-gradient-2: var(--footer-gradient-2);
+  --color-secondary-bg: var(--secondary-bg);
+  --color-gray-bg: var(--gray-bg);
+  --color-devsoul-primary: var(--devsoul-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* ===================== THEME VARIABLES ===================== */
+/* Dark mode (default) */
+:root,
+html.dark {
+  --radius: 0.625rem;
+  --background: #0f172a;
+  --foreground: #ffffff;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #20d18c;
+  --primary-opacity: rgba(32, 209, 140, 0.12);
+  --primary-hover: #14b874;
+  --primary-hover-opacity: rgba(20, 184, 116, 0.16);
+  --primary-foreground: #ffffff;
+  --secondary: #0ea5e9;
+  --secondary-foreground: #ffffff;
+  --muted: #334155;
+  --muted-foreground: #64748b;
+  --accent: #f59e0b;
+  --accent-foreground: #0f172a;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(226, 232, 240, 0.7);
+  --input: rgba(226, 232, 240, 0.7);
+  --ring: rgba(16, 185, 129, 0.45);
+  --chart-1: #20d18c;
+  --chart-2: #0ea5e9;
+  --chart-3: #f59e0b;
+  --chart-4: #10b981;
+  --chart-5: #0ea5e9;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #20d18c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0ea5e9;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(226, 232, 240, 0.7);
+  --sidebar-ring: rgba(16, 185, 129, 0.45);
+
+  --footer-gradient-1: #0f172a;
+  --footer-gradient-2: #0ea5e9;
+  --secondary-bg: #0f172a;
+  --gray-bg: #f8fafc;
+  --devsoul-primary: #20d18c;
+
+  /* Agency theme tokens — dark */
+  --bg-page: var(--background);
+  --bg-surface: #0f172a;
+  --bg-card-t: var(--card);
+  --bg-elevated: rgba(255, 255, 255, 0.72);
+  --text-hi: var(--foreground);
+  --text-md: #e2e8f0;
+  --text-lo: #cbd5e1;
+  --border-default: rgba(226, 232, 240, 0.7);
+  --border-hover: rgba(16, 185, 129, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(226, 232, 240, 0.7);
+  --grid-line: rgba(226, 232, 240, 0.08);
+  --orb-blue: rgba(14, 165, 233, 0.18);
+  --orb-violet: rgba(245, 158, 11, 0.14);
+  --orb-cyan: rgba(32, 209, 140, 0.2);
+  --scrollbar-thumb: rgba(16, 185, 129, 0.45);
+  --scrollbar-thumb-hover: rgba(20, 184, 116, 0.55);
+}
+
+/* Light mode */
+html.light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #20d18c;
+  --primary-opacity: rgba(32, 209, 140, 0.12);
+  --primary-hover: #14b874;
+  --primary-hover-opacity: rgba(20, 184, 116, 0.16);
+  --primary-foreground: #ffffff;
+  --secondary: #0ea5e9;
+  --secondary-foreground: #ffffff;
+  --muted: #e2e8f0;
+  --muted-foreground: #64748b;
+  --accent: #f59e0b;
+  --accent-foreground: #0f172a;
+  --border: rgba(226, 232, 240, 0.7);
+  --input: #e2e8f0;
+  --ring: rgba(16, 185, 129, 0.45);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #20d18c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0ea5e9;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(226, 232, 240, 0.7);
+  --sidebar-ring: rgba(16, 185, 129, 0.45);
+
+  --footer-gradient-1: #f8fafc;
+  --footer-gradient-2: #0ea5e9;
+  --secondary-bg: #f8fafc;
+  --gray-bg: #f8fafc;
+  --devsoul-primary: #20d18c;
+
+  /* Agency theme tokens — light */
+  --bg-page: var(--background);
+  --bg-surface: #ffffff;
+  --bg-card-t: var(--card);
+  --bg-elevated: rgba(255, 255, 255, 0.72);
+  --text-hi: var(--foreground);
+  --text-md: #334155;
+  --text-lo: #64748b;
+  --border-default: #e2e8f0;
+  --border-hover: rgba(16, 185, 129, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(226, 232, 240, 0.7);
+  --grid-line: rgba(226, 232, 240, 0.7);
+  --orb-blue: rgba(14, 165, 233, 0.1);
+  --orb-violet: rgba(245, 158, 11, 0.08);
+  --orb-cyan: rgba(32, 209, 140, 0.12);
+  --scrollbar-thumb: rgba(16, 185, 129, 0.45);
+  --scrollbar-thumb-hover: rgba(20, 184, 116, 0.55);
+}
+
+/* ===================== KEYFRAMES ===================== */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* ===================== ANIMATION CLASSES ===================== */
+.animate-ticker {
+  animation: ticker 40s linear infinite;
+}
+.animate-ticker-reverse {
+  animation: ticker 40s linear infinite reverse;
+}
+.animate-glow-pulse {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+.animate-accordion-down {
+  animation: accordion-down 0.25s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.25s ease-out;
+}
+
+/* ===================== THEME UTILITY CLASSES ===================== */
+.bg-page {
+  background-color: var(--bg-page);
+}
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+.bg-card-t {
+  background-color: var(--bg-card-t);
+}
+.bg-elevated-t {
+  background-color: var(--bg-elevated);
+}
+.text-hi {
+  color: var(--text-hi);
+}
+.text-md {
+  color: var(--text-md);
+}
+.text-lo {
+  color: var(--text-lo);
+}
+.border-theme {
+  border-color: var(--border-default);
+}
+
+/* ===================== BASE ===================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg-page);
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-hi);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.4s ease,
+      color 0.3s ease;
+  }
+
+  @media (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+
+  /* Reduced motion: disable all animations and transitions */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Focus-visible outlines for keyboard navigation */
+  *:focus-visible {
+    outline: 2px solid var(--devsoul-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-page);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--devsoul-primary) 20%, transparent);
+    color: var(--devsoul-primary);
+  }
+}
+
+/* ===================== TYPOGRAPHY ===================== */
+.text-gradient {
+  background: linear-gradient(135deg, #20d18c 0%, #0ea5e9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+html.light .text-gradient {
+  background: linear-gradient(90deg, #0f172a 0%, #334155 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(255, 255, 255, 0.4) 80%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ===================== GLASS ===================== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition:
+    background 0.4s ease,
+    border-color 0.3s ease;
+}
+
+.glass-strong {
+  background: color-mix(in srgb, var(--glass-bg) 130%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ===================== GLOW ===================== */
+.glow-cyan {
+  box-shadow:
+    0 0 30px rgba(16, 185, 129, 0.16),
+    0 0 80px rgba(16, 185, 129, 0.06);
+}
+.glow-blue {
+  box-shadow:
+    0 0 30px rgba(14, 165, 233, 0.16),
+    0 0 80px rgba(14, 165, 233, 0.06);
+}
+.glow-violet {
+  box-shadow:
+    0 0 30px rgba(245, 158, 11, 0.16),
+    0 0 80px rgba(245, 158, 11, 0.06);
+}
+
+html.light .glow-cyan {
+  box-shadow:
+    0 0 20px rgba(16, 185, 129, 0.14),
+    0 0 50px rgba(16, 185, 129, 0.05);
+}
+html.light .glow-blue {
+  box-shadow:
+    0 0 20px rgba(14, 165, 233, 0.14),
+    0 0 50px rgba(14, 165, 233, 0.05);
+}
+html.light .glow-violet {
+  box-shadow:
+    0 0 20px rgba(139, 92, 246, 0.1),
+    0 0 50px rgba(139, 92, 246, 0.04);
+}
+
+/* ===================== GRID ===================== */
+.grid-overlay {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+@media (max-width: 767px) {
+  .grid-overlay {
+    display: none;
+  }
+}
+
+/* ===================== CARD ===================== */
+.card-lift {
+  transition:
+    transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-hover) !important;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.3),
+      0 0 40px rgba(32, 209, 140, 0.1);
+  }
+  html.light .card-lift:hover {
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.1),
+      0 0 30px rgba(32, 209, 140, 0.12);
+  }
+}
+
+/* ===================== SECTION LABEL ===================== */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--devsoul-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--devsoul-primary) 10%, transparent);
+  color: var(--devsoul-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+html.light .section-label {
+  border-color: color-mix(in srgb, var(--color-secondary) 28%, transparent);
+  background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+  color: var(--color-secondary);
+}
+
+/* ===================== NAVBAR ===================== */
+.navbar-scrolled-dark {
+  background-color: rgba(15, 23, 42, 0.88);
+  border-bottom: 1px solid var(--border-default);
+}
+.navbar-scrolled-light {
+  background-color: rgba(248, 250, 252, 0.92);
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* ===================== FORM INPUTS ===================== */
+.input-theme {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-default);
+  color: var(--text-hi);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.input-theme:focus {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--devsoul-primary) 18%, transparent);
+  outline: none;
+}
+.input-theme::placeholder {
+  color: var(--text-lo);
+}
+
+/* ===================== MISC ===================== */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

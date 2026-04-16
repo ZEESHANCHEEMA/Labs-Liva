@@ -1,0 +1,211 @@
+.fieldWrap {
+  position: relative;
+}
+
+.fieldLabel {
+  pointer-events: none;
+  position: absolute;
+  left: 1rem;
+  transition:
+    top 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease,
+    font-size 0.2s ease;
+}
+
+.fieldLabelIdle {
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-lo);
+  font-size: 0.875rem;
+}
+
+.fieldLabelRaised {
+  top: 0.5rem;
+  transform: translateY(0);
+  color: var(--devsoul-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.textareaLabelIdle {
+  top: 1rem;
+  transform: translateY(0);
+  color: var(--text-lo);
+  font-size: 0.875rem;
+}
+
+.textareaLabelRaised {
+  top: 0.75rem;
+  transform: translateY(0);
+  color: var(--devsoul-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.inputBase {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-default);
+  background: var(--glass-bg);
+  color: var(--text-hi);
+  font-size: 0.875rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.inputBase::placeholder {
+  color: transparent;
+}
+
+.inputField {
+  padding: 1.5rem 1rem 0.75rem;
+}
+
+.textareaField {
+  resize: none;
+  padding: 2rem 1rem 1rem;
+}
+
+.selectField {
+  appearance: none;
+}
+
+.inputIdle:hover {
+  border-color: var(--border-hover);
+}
+
+.inputFocused {
+  border-color: color-mix(in srgb, var(--devsoul-primary) 40%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--devsoul-primary) 18%, transparent);
+}
+
+.formCard {
+  overflow: hidden;
+}
+
+.submitButton {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--text-hi);
+  color: var(--bg-page);
+  padding: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--devsoul-primary) 16%, transparent);
+}
+
+.submitButton:disabled {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.submitButtonGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--devsoul-primary) 65%, transparent) 0%,
+    color-mix(in srgb, var(--footer-gradient-2) 85%, transparent) 52%,
+    color-mix(in srgb, var(--text-hi) 45%, transparent) 100%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.submitButton:hover .submitButtonGlow {
+  opacity: 1;
+}
+
+.submitButtonContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submitIcon {
+  transition: transform 0.2s ease;
+}
+
+.submitButton:hover .submitIcon {
+  transform: translateX(2px);
+}
+
+.spinner {
+  height: 1rem;
+  width: 1rem;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: contact-submit-spin 1s linear infinite;
+}
+
+.successPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4rem;
+  text-align: center;
+}
+
+.successBadge {
+  margin-bottom: 1.5rem;
+  display: flex;
+  height: 5rem;
+  width: 5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    var(--devsoul-primary) 0%,
+    color-mix(in srgb, var(--footer-gradient-2) 80%, transparent) 100%
+  );
+  box-shadow: 0 0 40px color-mix(in srgb, var(--devsoul-primary) 30%, transparent);
+}
+
+@keyframes contact-submit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldLabel,
+  .inputBase,
+  .submitButton,
+  .submitButtonGlow,
+  .submitIcon,
+  .spinner {
+    transition: none;
+    animation: none;
+  }
+
+  .submitButton:hover {
+    transform: none;
+  }
+}
