@@ -11,7 +11,7 @@ const ServicesCTA = () => (
       className="pointer-events-none absolute inset-0"
       style={{
         background:
-          'radial-gradient(ellipse 60% 50% at 50% 50%, var(--orb-blue) 0%, transparent 60%)',
+          'radial-gradient(ellipse 60% 50% at 50% 50%, var(--orb-cyan) 0%, transparent 60%)',
       }}
     />
 

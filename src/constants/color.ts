@@ -1,8 +1,8 @@
 export const COLORS = {
   brand: {
     primary: '#20D18C',
-    primaryHover: '#14B874',
-    primarySoft: 'rgba(32, 209, 140, 0.12)',
+    primaryHover: '#140941',
+    primarySoft: 'rgb(20, 9, 64)',
     secondary: '#0EA5E9',
     accent: '#F59E0B',
   },
